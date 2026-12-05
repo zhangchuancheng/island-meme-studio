@@ -2,7 +2,7 @@
 
 选一张猫图，写一句中文，让小猫用叽里咕噜的声音说出来。台词会逐字出现在气泡里，做好的表情可以导出成有声视频。
 
-**[打开在线制作页](https://zhangchuancheng.github.io/island-meme-studio/)** · [下载离线网页版](https://github.com/zhangchuancheng/island-meme-studio/releases/download/v1.0.0/island-meme-studio-offline.zip)
+**[打开在线制作页](https://zhangchuancheng.github.io/island-meme-studio/)** · [下载离线网页版](https://github.com/zhangchuancheng/island-meme-studio/releases/latest/download/island-meme-studio-offline.zip)
 
 ![小猫在锅里说“生活把我煮成粥”的制作界面](界面设计/制作页实景.png)
 
@@ -23,4 +23,4 @@
 - 中文配音使用 [animalese-js](https://github.com/moeru-ai/animalese-js) 的中文转假名模式和 Nova 声库。组件及其依赖的许可说明随打包脚本保留。
 - 视频封装使用 [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) 和 [webm-muxer](https://github.com/Vanilagy/webm-muxer)。
 - 每张猫图的来源都可以在制作页和[图库来源表](小猫素材/实拍精选/来源.md)中查看。其中 11 张来自 Cat GIF Studio，原项目标注为演示素材，请勿商业分发。[原项目说明](https://github.com/Zhang-le-zun/cat-gif-studio/blob/e461be7a7eca3d62d46b34e91142af1f56b78575/README.md#许可)
-- 白色对话气泡取自「可乐只喝可口」的[原视频](https://www.douyin.com/video/7714977322219399113)。应用图标由 ImageGen 生成。
+- 白色对话气泡取自「可乐只喝可口」的[原视频](https://www.douyin.com/video/7714977322219399113)。应用图标是一只系湖蓝领巾的原创小水豚，由 ImageGen 生成。

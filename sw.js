@@ -1,8 +1,8 @@
 // build.cjs fills in the revision and the local files that belong to this version.
 const scope = self.registration.scope;
 const prefix = 'island-meme-studio:' + new URL(scope).pathname + ':';
-const cacheName = prefix + "a7d938c59c7b74d2";
-const appFiles = ["index.html","manifest.webmanifest","assets/app-192.png","register-worker.js","studio.css","assets/cat-mark.png","vendor/animalese-js.js","animalese-voice.js","video-bubble.js","scene.js","vendor/video-muxers.js","movie.js","editor.js","cat-photos.js","cat-picker.js","assets/app-512.png"].map(file => new URL(file, scope).href);
+const cacheName = prefix + "5f39bce06718d123";
+const appFiles = ["index.html","manifest.webmanifest","assets/capybara-192.png","assets/capybara-maskable-512.png","register-worker.js","studio.css","assets/cat-mark.png","vendor/animalese-js.js","animalese-voice.js","video-bubble.js","scene.js","vendor/video-muxers.js","movie.js","editor.js","cat-photos.js","cat-picker.js","assets/capybara-512.png"].map(file => new URL(file, scope).href);
 const indexUrl = new URL('index.html', scope).href;
 const urls = new Set(appFiles);
 
