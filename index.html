@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>小岛表情工坊</title>
+  <!-- web-only -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/app-192.png">
+  <link rel="apple-touch-icon" href="assets/app-192.png">
+  <script src="register-worker.js" defer></script>
+  <!-- /web-only -->
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<div class="studio">
+  <header class="masthead">
+    <div class="brand">
+      <img class="brand-mark" src="assets/cat-mark.png" width="72" height="72" alt="">
+      <h1>小岛表情工坊</h1>
+    </div>
+    <button type="button" class="library-button" id="open-gallery" aria-haspopup="dialog" aria-controls="cat-picker">
+      <span class="grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>小猫图库
+    </button>
+  </header>
+  <main class="workspace">
+    <section class="monitor" aria-labelledby="preview-title">
+      <div class="monitor-heading">
+        <h2 id="preview-title">画面预览</h2>
+        <span class="dimension">720 × 720</span>
+      </div>
+      <canvas id="scene" width="720" height="720" aria-label="底图和逐字显示的气泡"></canvas>
+      <div class="transport">
+        <button type="button" class="play-button" id="play" aria-label="播放预览" title="播放预览" disabled>
+          <span class="play-glyph" aria-hidden="true"></span>
+        </button>
+        <input id="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="预览进度" disabled>
+        <span class="time" id="time"></span>
+      </div>
+      <div class="monitor-foot">
+        <p class="drag-hint"><span class="move-icon" aria-hidden="true"></span>按住气泡可以移动位置</p>
+        <span id="progress" role="status">准备预览</span>
+      </div>
+    </section>
+
+    <section class="editor-card" aria-label="制作设置">
+      <fieldset id="photo-fields" class="editor-section photo-fields" aria-labelledby="photo-title">
+        <div class="section-heading">
+          <h2 id="photo-title">底图</h2>
+          <button type="button" class="all-photos" id="more-cats" aria-haspopup="dialog" aria-controls="cat-picker"><span id="collection-size">全部图片</span><i class="chevron" aria-hidden="true"></i></button>
+        </div>
+        <div class="photo-strip">
+          <div id="quick-cats" class="quick-cats" role="group" aria-label="快捷猫图"></div>
+          <label class="upload" id="upload-tile">
+            <input id="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" aria-label="上传或更换底图">
+            <span class="plus-icon" aria-hidden="true"></span><span>上传图片</span>
+          </label>
+        </div>
+        <div class="photo-meta"><span id="file-name"></span><a id="cat-credit" target="_blank" rel="noopener noreferrer" hidden>来源<span aria-hidden="true">↗</span></a></div>
+      </fieldset>
+
+      <div class="editor-section line-section">
+        <div class="section-heading"><label class="field-title" for="line">角色台词</label><span class="counter" id="count"></span></div>
+        <textarea id="line" maxlength="160" aria-describedby="line-hint" placeholder="写一句想让小猫说的话">又不回消息，你要逼死我吗</textarea>
+        <p class="field-hint" id="line-hint">换行可以切换到下一段对白。</p>
+      </div>
+
+      <fieldset class="editor-section voice-section" aria-labelledby="voice-title">
+        <h2 id="voice-title">角色声音</h2>
+        <div class="voices">
+          <label class="voice"><input type="radio" name="voice" value="normal" checked>
+            <span class="voice-face"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>普通</span>
+          </label>
+          <label class="voice peppy"><input type="radio" name="voice" value="peppy">
+            <span class="voice-face"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>元气</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="editor-actions">
+        <div class="actions">
+          <button type="button" class="primary" id="export"><span class="download-icon" aria-hidden="true"></span>导出有声视频</button>
+          <button type="button" class="secondary" id="save">保存配音</button>
+        </div>
+        <p id="message" role="alert"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="cat-dialog" id="cat-picker" aria-labelledby="gallery-heading">
+  <div class="gallery-top">
+    <h2 id="gallery-heading">小猫图库</h2><output id="gallery-count" aria-live="polite"></output>
+    <button id="close-gallery" type="button" aria-label="关闭图库" title="关闭"><span class="close-icon" aria-hidden="true"></span></button>
+  </div>
+  <div class="gallery-filters">
+    <label>图片样式<select id="gallery-style"><option value="">全部样式</option></select></label>
+    <label>表情<select id="gallery-mood"><option value="">全部表情</option></select></label>
+    <button type="button" class="reset-filters" id="clear-gallery" hidden>清除筛选</button>
+  </div>
+  <div class="gallery-body"><div class="cat-grid" id="cat-grid"></div><p class="gallery-empty" id="gallery-empty" hidden>换个样式或表情试试。</p></div>
+</dialog>
+
+<script src="vendor/animalese-js.js"></script>
+<script src="animalese-voice.js"></script>
+<script src="video-bubble.js"></script>
+<script src="scene.js"></script>
+<script src="vendor/video-muxers.js"></script>
+<script src="movie.js"></script>
+<script src="editor.js"></script>
+<script src="cat-photos.js"></script>
+<script src="cat-picker.js"></script>
+</body>
+</html>
