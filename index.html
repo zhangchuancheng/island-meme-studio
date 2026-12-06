@@ -81,6 +81,7 @@
       <div class="editor-actions">
         <div class="actions">
           <button type="button" class="primary" id="export"><span class="download-icon" aria-hidden="true"></span>导出有声视频</button>
+          <button type="button" class="secondary" id="export-gif" title="保存为无声循环动图" disabled>导出 GIF 动图</button>
           <button type="button" class="secondary" id="save">保存配音</button>
         </div>
         <p id="message" role="alert"></p>
@@ -108,6 +109,8 @@
 <script src="scene.js"></script>
 <script src="vendor/video-muxers.js"></script>
 <script src="movie.js"></script>
+<script src="vendor/gifenc.js"></script>
+<script src="gif.js"></script>
 <script src="editor.js"></script>
 <script src="cat-photos.js"></script>
 <script src="cat-picker.js"></script>

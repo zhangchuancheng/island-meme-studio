@@ -1,5 +1,6 @@
 const el=id=>document.getElementById(id);
 const line=el('line'), play=el('play'), exportButton=el('export'), save=el('save');
+const gifButton=el('export-gif');
 const selected=name=>document.querySelector('input[name="'+name+'"]:checked').value;
 const voiceLabels={normal:'普通',peppy:'元气'};
 let ctx=null, session=null, current=null, cached=null, change=0, imageVersion=0, loadingImage=false;
@@ -15,6 +16,7 @@ function updateControls() {
   timeline.disabled=play.disabled;
   save.disabled=locked||!current;
   exportButton.disabled=locked||loadingImage||!current;
+  gifButton.disabled=exportButton.disabled;
 }
 function showTime(t,total) {
   position=Math.max(0,Math.min(t,total));
@@ -109,15 +111,19 @@ async function preview(startAt=position) {
     tick();
   }catch(e){run.finish();el('message').textContent=e.message||'播放失败，请重试。';}
 }
-async function exportMovie(){
+async function exportAnimation(format){
+  if(locked||loadingImage||!current)return;
   cancel();locked=true;updateControls();el('message').textContent='';
+  const label=format==='gif'?'GIF 动图':'视频';
   try{
-    const track=await requestTrack();if(!track)return;
-    const total=duration(track);
-    el('progress').textContent='正在导出视频';
-    const result=await encodeMovie(track,total,t=>showFrame(track,t,total),
-      fraction=>{el('progress').textContent='正在导出 '+Math.round(fraction*100)+'%';});
-    download(result.blob,filename('.'+result.ext));idle('视频已导出',line.value.length);
+    const track=current,total=duration(track);
+    const draw=t=>showFrame(track,t,total);
+    const progress=fraction=>{el('progress').textContent=label+'生成中 '+Math.round(fraction*100)+'%';};
+    el('progress').textContent=label+'生成中';
+    const result=format==='gif'
+      ? await encodeGif(scene.canvas,total,draw,progress)
+      : await encodeMovie(track,total,draw,progress);
+    download(result.blob,filename('.'+result.ext));idle(label+'已生成',line.value.length);
   }catch(e){idle();el('message').textContent=e.message||'导出失败，请重试。';}
   finally{locked=false;updateControls();}
 }
@@ -137,7 +143,8 @@ timeline.onchange=()=>{
   else preview(position);
 };
 timeline.onpointercancel=()=>{resumeOnRelease=false;};
-exportButton.onclick=exportMovie;
+exportButton.onclick=()=>exportAnimation('video');
+gifButton.onclick=()=>exportAnimation('gif');
 save.onclick=()=>{if(current)download(new Blob([current.bytes],{type:'audio/wav'}),filename('.wav'));};
 
 async function setBackground(url, name, cat=null) {
@@ -174,7 +181,7 @@ scene.canvas.onpointerdown=e=>{
 };
 scene.canvas.onpointermove=e=>{
   const p=point(e);
-  if(drag&&drag.id===e.pointerId){scene.move(p.x+drag.x,p.y+drag.y);scene.paint(stillEnd);}
+  if(!locked&&drag&&drag.id===e.pointerId){scene.move(p.x+drag.x,p.y+drag.y);scene.paint(stillEnd);}
   scene.canvas.style.cursor=!locked&&scene.hit(p.x,p.y)?(drag?'grabbing':'grab'):'default';
 };
 scene.canvas.onlostpointercapture=()=>{drag=null;};
